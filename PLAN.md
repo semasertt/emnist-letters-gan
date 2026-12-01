@@ -1,6 +1,6 @@
 # Project 2 Planı: El yazısı harf üreten GAN
 
-Bu planı birlikte değiştirebiliriz. Biten adımı `[x]` ile işaretleyelim.
+Biten işi `[x]` ile işaretleyelim.
 
 ## Hoca ne istiyor?
 
@@ -12,116 +12,163 @@ EMNIST Letters veri seti ile el yazısı harf resmi üreten bir **GAN** yapacağ
 | 4.0 | **Conditional GAN**: kullanıcı harfi seçer, model o harfi üretir |
 | 5.0 | **One-shot generation**: model, eğitimde **olmayan** bir harfi **tek bir örnekten** üretir |
 
-Hedefimiz: **5.0** (farklı karar verirsek burayı değiştirelim).
+Hedefimiz: **5.0**
 
 ## Önemli tarihler
 
 | Tarih | Ne var |
 |---|---|
-| 2 Aralık 2026 | Hoca ile görüşme (mail gönderildi) |
+| 2 Aralık 2026 | Hoca ile ön görüşme |
 | 15 Aralık 2026 | 5.0 için zorunlu görüşmenin son günü |
 | 31 Aralık 2026 | Gece yarısından önce teslim (deadline: 1 Ocak, 00:01) |
 
 ## Teslim kuralları
 
-- Proje 2 kişilik. Teslimi **tek kişi** yapar ve **iki öğrenci numarasını** yazar.
+- Teslimi **tek kişi** yapar ve **iki öğrenci numarasını** yazar.
 - Notebook içinde fikrimizi ve geliştirme sürecini anlatan yazılar olmalı.
 - **Trial and error** göstermeliyiz. Kötü sonuçları silmeyelim.
 
-## Temel kavramlar
+## 4 bölüm
 
-- **Generator:** rastgele **noise** alır, harf resmi çizer.
-- **Discriminator:** resme bakar, **real** mi **fake** mi diye karar verir.
-- **Training:** ikisi yarışır. Discriminator sahteleri yakalamayı, generator onu kandırmayı öğrenir.
-- **Batch:** bir seferde kullanılan resim grubu (örneğin 128).
-- **Epoch:** tüm verinin bir kez görülmesi.
-- **Loss:** modelin hata değeri.
+| Bölüm | İş | Kim | Dosya | Ne zaman |
+|---|---|---|---|---|
+| 1 | Basic GAN (3.0) | Ceyda | `part1_basic_gan.ipynb` | **Görüşmeden önce** |
+| 2 | Conditional GAN (4.0) | Sema | `part2_conditional_gan.ipynb` | **Görüşmeden önce** |
+| 3 | One-shot GAN (5.0) | Sonra karar verilecek | `part3_oneshot_gan.ipynb` | 3-15 Aralık |
+| 4 | Değerlendirme, rapor, teslim | İkimiz | `gan.ipynb` | 16-29 Aralık |
 
-## Bilgisayarda çalıştırma
+Bölüm 1 ve 2 **birbirini beklemez**. İkisi de sadece ortak `common.py` dosyasını kullanır.
 
-1. `gan.ipynb` dosyasını VS Code ile aç.
-2. GPU'lu PyTorch kur: `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126`
-3. Şunları da kur: `pip install matplotlib ipykernel`
-4. PyTorch kurulu olan Python **kernel**'ini seç.
-5. **Run All** de. Veri ilk seferde `data/` klasörüne iner (büyük olduğu için git'e eklenmiyor).
+- Birbirimizden model, kod veya çıktı almamız **gerekmiyor**.
+- **Label**'lar veri setinden gelir. Basic GAN sadece `images` kullanır, conditional GAN `images` ve `labels` kullanır.
+- İsteğe bağlı: iyi sonuç veren katmanları ve ayarları (**learning rate**, **epoch**) birbirimize söyleyebiliriz.
 
-NVIDIA ekran kartı yoksa: `pip install torch torchvision`. Training çok daha yavaş olur.
+## `gan.ipynb` ne olacak?
 
-## Notebook'u nasıl yazıyoruz?
+**Silmiyoruz.** Bu bizim **final** dosyamız. İçinde veri kısmı ve yan/aynalı resim sorunu var (hocanın istediği **trial and error**). Şimdilik ikimiz de ona dokunmuyoruz. En sonda her bölümü sırayla buraya kopyalayacağız.
 
-- Basit kod ve basit isimler.
-- Açıklamalar basit **İngilizce** (bu plan Türkçe, notebook İngilizce).
-- Her hücrede tek küçük adım.
+## Ceyda nasıl başlayacak?
 
-## Adımlar
+1. Repoyu al: `git clone https://github.com/semasertt/emnist-letters-gan.git` (daha önce aldıysan `git pull`)
+2. Aşağıdaki **Kurulum** adımlarını yap.
+3. `part1_basic_gan.ipynb` dosyasını aç, **Run All** de. Harf resimleri görünmeli.
+4. "Bölüm 1" listesindeki işleri sırayla yap.
 
-### Adım 0: Kurulum
-- [x] PyTorch kur ve GPU'yu kontrol et
-- [x] EMNIST Letters verisini indir
-- [x] `gan.ipynb` dosyasını oluştur
+## Ortak dosya: `common.py`
 
-### Adım 1: Veriyi tanıma (27 Kasım'a kadar)
-Amaç: veride ne olduğunu görmek ve ağa hazırlamak.
-- [x] Veriyi yükle (124.800 resim, 28x28, 26 harf)
-- [x] Her harften bir resim göster
-- [x] Sorun bulundu: resimler yan ve aynalı. Satır ve sütunları değiştirerek (**transpose**) düzelttik
-- [ ] **Run All** yap (bazı isimleri değiştirdik)
-- [ ] Aynı harfin farklı yazılışlarını göster
-- [ ] **Normalization**: piksel değerlerini -1 ile 1 arasına getir
+İki notebook da bunu kullanır. Hazır olanlar:
 
-### Adım 2: Basic GAN, not 3.0 (28 Kasım'a kadar)
-Amaç: harfe benzeyen resimler üretmek. Hangi harfin çıkacağını henüz seçemiyoruz.
-- [ ] Generator ve discriminator ne yapar, öğren
-- [ ] Trial 1: **linear layer**'lı basit GAN
-- [ ] **Training loop** yaz
+| İsim | Ne işe yarar |
+|---|---|
+| `load_data()` | resimleri ve label'ları verir (düzeltilmiş, -1 ile 1 arası) |
+| `show_images(images, title)` | en fazla 26 resim gösterir |
+| `letters` | `"ABC...Z"` |
+| `z_size`, `batch_size` | 100 ve 128 |
+
+Notebook'ların ilk hücreleri (kurulum ve veri) hazır, model kısımları boş.
+
+- [x] `common.py` ve iki notebook iskeleti oluşturuldu
+- [ ] Push edildi
+- [ ] Ceyda repoyu aldı
+
+## Ortak kurallar
+
+| Konu | Kural |
+|---|---|
+| Resim şekli | `(N, 1, 28, 28)`, değerler -1 ile 1 arası |
+| Generator çıkışı | `(N, 1, 28, 28)`, son katman `Tanh` |
+| Noise boyutu | `z_size = 100` |
+| Batch | `batch_size = 128` |
+| İsimler (bölüm 1) | `basic_G`, `basic_D`, `train_basic` |
+| İsimler (bölüm 2) | `cond_G`, `cond_D`, `train_cond` |
+| Kayıtlı modeller | `checkpoints/basic_G.pt`, `checkpoints/cond_G.pt` |
+| Notebook dili | Basit İngilizce, basit kod |
+
+`common.py` değişecekse önce birbirimize haber verelim.
+
+## Bölüm 1: Basic GAN (Ceyda)
+
+Amaç: harfe benzeyen resimler üretmek. Hangi harfin çıkacağı seçilemez.
+**Generator** sadece noise alır, **discriminator** sadece resme bakıp real mi fake mi der.
+Dosya: `part1_basic_gan.ipynb`
+
+- [ ] Markdown: generator ve discriminator ne yapar
+- [ ] Trial 1: **linear layer**'lı `basic_G` ve `basic_D`
+- [ ] **Training loop** (`train_basic`)
 - [ ] Training sırasında örnek resimleri göster
+- [ ] **Loss** grafiği çiz
 - [ ] Trial 2: **convolution layer**'lı GAN (**DCGAN**)
-- [ ] İki denemeyi karşılaştır ve gördüklerimizi yaz
+- [ ] İki denemeyi karşılaştır ve gördüklerini yaz
+- [ ] Modeli kaydet
 
-### Adım 3: Harf seçme, not 4.0 (30 Kasım'a kadar)
-Amaç: "B" deyince B üretmek.
-- [ ] Harfin **label** bilgisini generator ve discriminator'a ver (**conditional GAN**)
-- [ ] Fonksiyon yaz: girdi bir harf, çıktı o harfin resimleri
-- [ ] Training yap ve kontrol et: harfler doğru mu?
+## Bölüm 2: Conditional GAN (Sema)
 
-### Adım 4: Yeni harf için ilk plan, not 5.0 (1 Aralık'a kadar)
-Amaç: görüşmeden önce fikrimizi hazırlamak. Model yeni harfi tanımadığı için ona label veremeyiz, **örnek resim** vereceğiz.
-- [ ] Bazı harfleri training'den çıkar (öneri: X, Y, Z)
-- [ ] Modeli planla: generator, label yerine **tek bir örnek resim** ve noise alır
-- [ ] Discriminator şunu kontrol eder: resim real mi ve örnekle aynı harf mi?
+Amaç: istenen harfi üretmek ("B" deyince B).
+**Generator** noise ve label alır, **discriminator** resme ve label'a bakıp "bu gerçek bir B mi?" der.
+Dosya: `part2_conditional_gan.ipynb`
 
-### Görüşme: 2 Aralık
-- [ ] 1-3. adımların sonuçlarını göster
-- [ ] 4. adımın planını anlat
+- [ ] Markdown: **label** neden gerekli
+- [ ] `cond_G`: noise ve harf label'ı alır
+- [ ] `cond_D`: resim ve harf label'ı alır
+- [ ] **Training loop** (`train_cond`)
+- [ ] Fonksiyon: girdi bir harf, çıktı o harfin resimleri
+- [ ] A-Z için örnek göster: harfler doğru mu?
+- [ ] **Loss** grafiği çiz ve gördüklerini yaz
+- [ ] Modeli kaydet
+
+## Görüşme: 2 Aralık
+
+- [ ] Bölüm 1 ve 2 sonuçlarını göster (bitmediyse eldeki hali)
+- [ ] Bölüm 3 fikrini anlat: generator, label yerine **tek bir örnek resim** ve noise alır; bazı harfler (öneri: X, Y, Z) training'den çıkarılır
 - [ ] Sor: training'den kaç harf çıkarmalıyız?
 - [ ] Sor: sonuçların kalitesini nasıl ölçmeliyiz?
 - [ ] Sor: generation sırasında girdi olarak örnek resim vermek uygun mu?
 - [ ] Hocanın önerilerini "Notlar" bölümüne yaz
 
-### Adım 5: One-shot modelini eğitme (3-15 Aralık)
-- [ ] Modeli kur ve eğit
-- [ ] Çıkardığımız harflerle test et
-- [ ] İyileştirmeye çalış, her denemenin sonucunu sakla
+## Bölüm 3: One-shot GAN (görüşmeden sonra)
 
-### Adım 6: Sonuçları değerlendirme (16-22 Aralık)
-- [ ] Küçük bir **classifier** eğit: üretilen harfler doğru mu diye bakacak (sadece test için)
-- [ ] Modelleri bir tabloda karşılaştır
-- [ ] İyi ve kötü örnekleri göster
+- [ ] Seçilen harfleri training'den çıkar
+- [ ] Generator: örnek resim + noise
+- [ ] Discriminator: resim real mi ve örnekle aynı harf mi?
+- [ ] Modeli eğit, çıkarılan harflerle test et
+- [ ] Her denemenin sonucunu sakla
 
-### Adım 7: Bitirme ve teslim (23-29 Aralık)
-- [ ] Notebook'taki açıklamaları tamamla
+## Bölüm 4: Birleştirme ve teslim
+
+- [ ] Hücreleri sırayla `gan.ipynb` içine kopyala: giriş ve veri (zaten var), bölüm 1, 2, 3, karşılaştırma
+- [ ] Tekrar eden kurulum ve veri hücrelerini bir kez bırak
+- [ ] Teslimde `common.py` dosyasını da gönder
+- [ ] Küçük bir **classifier** ile üretilen harfleri kontrol et
+- [ ] Modelleri bir tabloda karşılaştır, iyi ve kötü örnekleri göster
 - [ ] **Conclusion** yaz
 - [ ] Baştan **Run All** yap, hata olmadığını kontrol et
-- [ ] İki öğrenci numarasını ekle
-- [ ] Bir kişi projeyi göndersin
+- [ ] İki öğrenci numarasını ekle, bir kişi göndersin
 
-## Kim ne yapacak?
+## Git ile birlikte çalışma
 
-| Adım | Kişi |
-|---|---|
-| 1 ve 2 | |
-| 3 | |
-| 4 ve 5 | |
-| 6 ve 7 | İkimiz |
+- Herkes **sadece kendi notebook'unu** değiştirir.
+- Çalışmaya başlarken: `git pull`
+- Bitince (örnek, bölüm 2):
+
+```
+git add part2_conditional_gan.ipynb
+git commit -m "Update part 2"
+git pull
+git push
+```
+
+- `PLAN.md` dosyasını aynı anda düzenlemeyelim.
+
+## Kurulum
+
+1. GPU'lu PyTorch: `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126` (NVIDIA yoksa `pip install torch torchvision`)
+2. `pip install matplotlib ipykernel`
+3. VS Code'da PyTorch kurulu Python **kernel**'ini seç.
+4. Veri ilk çalıştırmada `data/` klasörüne iner (git'e eklenmiyor).
+
+## Yapılanlar
+
+- [x] PyTorch kurulumu, veri indirme
+- [x] `gan.ipynb`: veriyi yükleme, harfleri gösterme, yan/aynalı resim sorununu **transpose** ile düzeltme
 
 ## Notlar
