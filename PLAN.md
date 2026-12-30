@@ -92,14 +92,14 @@ Amaç: harfe benzeyen resimler üretmek. Hangi harfin çıkacağı seçilemez.
 **Generator** sadece noise alır, **discriminator** sadece resme bakıp real mi fake mi der.
 Dosya: `part1_basic_gan.ipynb`
 
-- [ ] Markdown: generator ve discriminator ne yapar
-- [ ] Trial 1: **linear layer**'lı `basic_G` ve `basic_D`
-- [ ] **Training loop** (`train_basic`)
-- [ ] Training sırasında örnek resimleri göster
-- [ ] **Loss** grafiği çiz
-- [ ] Trial 2: **convolution layer**'lı GAN (**DCGAN**)
-- [ ] İki denemeyi karşılaştır ve gördüklerini yaz
-- [ ] Modeli kaydet
+- [x] Markdown: generator ve discriminator ne yapar
+- [x] Trial 1: **linear layer**'lı `basic_G` ve `basic_D`
+- [x] **Training loop** (`train_basic`)
+- [x] Training sırasında örnek resimleri göster
+- [x] **Loss** grafiği çiz
+- [x] Trial 2: **convolution layer**'lı GAN (**DCGAN**)
+- [x] İki denemeyi karşılaştır ve gördüklerini yaz
+- [x] Modeli kaydet
 
 ## Bölüm 2: Conditional GAN (Sema)
 
@@ -107,14 +107,14 @@ Amaç: istenen harfi üretmek ("B" deyince B).
 **Generator** noise ve label alır, **discriminator** resme ve label'a bakıp "bu gerçek bir B mi?" der.
 Dosya: `part2_conditional_gan.ipynb`
 
-- [ ] Markdown: **label** neden gerekli
-- [ ] `cond_G`: noise ve harf label'ı alır
-- [ ] `cond_D`: resim ve harf label'ı alır
-- [ ] **Training loop** (`train_cond`)
-- [ ] Fonksiyon: girdi bir harf, çıktı o harfin resimleri
-- [ ] A-Z için örnek göster: harfler doğru mu?
-- [ ] **Loss** grafiği çiz ve gördüklerini yaz
-- [ ] Modeli kaydet
+- [x] Markdown: **label** neden gerekli
+- [x] `cond_G`: noise ve harf label'ı alır
+- [x] `cond_D`: resim ve harf label'ı alır
+- [x] **Training loop** (`train_cond`)
+- [x] Fonksiyon: girdi bir harf, çıktı o harfin resimleri
+- [x] A-Z için örnek göster: harfler doğru mu?
+- [x] **Loss** grafiği çiz ve gördüklerini yaz
+- [x] Modeli kaydet
 
 ## Görüşme: 2 Aralık
 
@@ -127,22 +127,23 @@ Dosya: `part2_conditional_gan.ipynb`
 
 ## Bölüm 3: One-shot GAN (görüşmeden sonra)
 
-- [ ] Seçilen harfleri training'den çıkar
-- [ ] Generator: örnek resim + noise
-- [ ] Discriminator: resim real mi ve örnekle aynı harf mi?
-- [ ] Modeli eğit, çıkarılan harflerle test et
-- [ ] Her denemenin sonucunu sakla
+- [x] Seçilen harfleri training'den çıkar
+- [x] Generator: örnek resim + noise
+- [x] Discriminator: resim real mi ve örnekle aynı harf mi?
+- [x] Modeli eğit, çıkarılan harflerle test et
+- [x] Her denemenin sonucunu sakla
 
 ## Bölüm 4: Birleştirme ve teslim
 
-- [ ] Hücreleri sırayla `gan.ipynb` içine kopyala: giriş ve veri (zaten var), bölüm 1, 2, 3, karşılaştırma
-- [ ] Tekrar eden kurulum ve veri hücrelerini bir kez bırak
+- [x] Hücreleri sırayla `gan.ipynb` içine kopyala: giriş ve veri (zaten var), bölüm 1, 2, 3, karşılaştırma
+- [x] Tekrar eden kurulum ve veri hücrelerini bir kez bırak
 - [ ] Teslimde `common.py` dosyasını da gönder
-- [ ] Küçük bir **classifier** ile üretilen harfleri kontrol et
-- [ ] Modelleri bir tabloda karşılaştır, iyi ve kötü örnekleri göster
-- [ ] **Conclusion** yaz
-- [ ] Baştan **Run All** yap, hata olmadığını kontrol et
-- [ ] İki öğrenci numarasını ekle, bir kişi göndersin
+- [x] Küçük bir **classifier** ile üretilen harfleri kontrol et
+- [x] Modelleri bir tabloda karşılaştır, iyi ve kötü örnekleri göster
+- [x] **Conclusion** yaz
+- [ ] Baştan **Run All** yap, hata olmadığını kontrol et (küçük veriyle denendi, hata yok; tam veriyle GPU'da henüz yapılmadı)
+- [x] İki öğrenci numarasını ekle (`gan.ipynb` ve `README.md`)
+- [ ] Bir kişi göndersin
 
 ## Git ile birlikte çalışma
 
@@ -172,3 +173,5 @@ git push
 - [x] `gan.ipynb`: veriyi yükleme, harfleri gösterme, yan/aynalı resim sorununu **transpose** ile düzeltme
 
 ## Notlar
+
+- Hoca ile görüşme yapıldı.
