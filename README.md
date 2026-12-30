@@ -9,8 +9,8 @@ We use the **EMNIST Letters** dataset (28x28 grey images, letters A to Z).
 |---|---|---|
 | Data | Load and prepare the images | Done |
 | Basic GAN | Makes random letters | Done: draws all 26 letters |
-| Conditional GAN | Makes the letter that the user chooses | Done: 87% correct letters |
-| One-shot GAN | Makes a new letter from only one example | Done: 61% correct for X, Y and Z (not in training) |
+| Conditional GAN | Makes the letter that the user chooses | Done: 86% correct letters |
+| One-shot GAN | Makes a new letter from only one example | Done: 70% correct for X, Y and Z (not in training) |
 
 "Correct" means that our classifier reads the letter we asked for. It reads 92% of the real test letters correctly.
 
@@ -18,8 +18,9 @@ We use the **EMNIST Letters** dataset (28x28 grey images, letters A to Z).
 
 | File | What is inside |
 |---|---|
-| `gan.ipynb` | **Final notebook**: all parts, comparison and conclusion |
-| `common.py` | Shared code (needed by all notebooks) |
+| `gan.ipynb` | **Final notebook**: all parts, comparison and conclusion (works alone, no other file needed) |
+| `gan.html` | The final notebook with all outputs, to read in a browser |
+| `common.py` | Shared code for the work files (the same code is also inside `gan.ipynb`) |
 | `part1_basic_gan.ipynb` | Work file for Part 1 |
 | `part2_conditional_gan.ipynb` | Work file for Part 2 |
 | `part3_oneshot_gan.ipynb` | Work file for Part 3 |
@@ -40,7 +41,7 @@ We use the **EMNIST Letters** dataset (28x28 grey images, letters A to Z).
    ```
    pip install matplotlib ipykernel
    ```
-4. Open `gan.ipynb` and click **Run All**.
+4. Open `gan.ipynb` and click **Run All** (about 1 hour with a GPU).
 
 The data downloads to the `data/` folder the first time. It is large, so it is not in the repository.
 
