@@ -9,8 +9,8 @@ We use the **EMNIST Letters** dataset (28x28 grey images, letters A to Z).
 |---|---|---|
 | Data | Load and prepare the images | Done |
 | Basic GAN | Makes random letters | Done: draws all 26 letters |
-| Conditional GAN | Makes the letter that the user chooses | Done: 86% correct letters |
-| One-shot GAN | Makes a new letter from only one example | Done: 70% correct for X, Y and Z (not in training) |
+| Conditional GAN | Makes the letter that the user chooses | Done: 81% correct letters |
+| One-shot GAN | Makes a new letter from only one example | Done: 66% correct for X, Y and Z (not in training) |
 
 "Correct" means that our classifier reads the letter we asked for. It reads 92% of the real test letters correctly.
 
